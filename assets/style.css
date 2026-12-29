@@ -1,19 +1,114 @@
-:root { color-scheme: light dark; --bg: #f7f7f5; --card: #fff; --ink: #151716; --soft: #5a605d; --rule: #e2e4e2; --accent: #1e5a3c; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0c0e0d; --card: #171a18; --ink: #f1f3f2; --soft: #a4aba7; --rule: #2a2f2c; --accent: #6fcf9b; } }
+@font-face { font-family: "Be Vietnam Pro"; src: url("be-vietnam-pro-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --canvas: #faf6f3; --panel: #fffdfa; --ink: #262033; --soft: #5f5868; --rule: #e6dfdf; --link: #5d3fb3; --tint: #886ce9;
+  --lavender: #cdc1ff; --blush: #ffd1d1; --shade: rgb(67 48 126 / .16);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #17131f; --panel: #2a2633; --ink: #f2ece6; --soft: #b3abbf; --rule: #443e4f; --link: #c3adff; --tint: #9a80f6;
+    --lavender: #43307e; --blush: #6b3673; --shade: rgb(0 0 0 / .4);
+  }
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-header, main, footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-top: 20px; padding-bottom: 20px; }
-header .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 700; color: var(--ink); text-decoration: none; }
-header .brand img { width: 36px; height: 36px; border-radius: 9px; }
-h1 { font-size: clamp(28px, 6vw, 38px); line-height: 1.2; margin: 20px 0 8px; }
-h2 { font-size: 21px; line-height: 1.35; margin: 36px 0 8px; }
-p, ul { margin: 0 0 14px; }
-ul { padding-left: 22px; }
-li { margin-bottom: 6px; }
-a { color: var(--accent); }
-.date { color: var(--soft); }
-.card { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 18px 20px 6px; margin: 24px 0; }
+html { background: var(--canvas); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background:
+    linear-gradient(to bottom, transparent 0, var(--canvas) 620px),
+    radial-gradient(90% 520px at 100% 0, var(--blush), transparent 70%),
+    linear-gradient(100deg, var(--lavender), transparent 75%) var(--canvas);
+}
+a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--tint); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 1; padding: 10px 16px; border-radius: 10px; background: var(--panel); }
+.skip:focus { top: 12px; }
+
+header, main, footer { width: min(100% - 40px, 1040px); margin-inline: auto; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; padding-block: 18px; }
+header a { color: var(--ink); text-decoration: none; padding-block: 8px; font-size: 16px; }
+header a:hover { text-decoration: underline; }
+header a[aria-current] { font-weight: 600; text-decoration: underline; text-decoration-color: var(--tint); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+header .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 700 19px/1.2 "Be Vietnam Pro", sans-serif; }
+header .brand:hover { text-decoration: none; }
+header .brand img { width: 38px; height: 38px; border-radius: 9px; }
+
+h1, h2 { font-family: "Be Vietnam Pro", -apple-system, sans-serif; font-weight: 700; text-wrap: balance; }
+h1 { font-size: clamp(32px, 6vw, 50px); line-height: 1.18; letter-spacing: -.02em; margin: 28px 0 16px; }
+h2 { font-size: 23px; line-height: 1.35; letter-spacing: -.01em; margin: 52px 0 12px; scroll-margin-top: 24px; }
+p, ul { margin: 0 0 16px; text-wrap: pretty; }
+ul { padding-left: 20px; }
+li { margin-bottom: 8px; }
+li::marker { color: var(--tint); }
+main { max-width: 1040px; }
+main > h2, main > p { max-width: 680px; }
+
+.top { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 24px; }
+.top div { padding-bottom: 36px; }
+.top p { max-width: 34em; margin: 0; font-size: 19px; line-height: 1.6; }
+.top img { display: block; width: 210px; height: 210px; margin: 0 28px -10px 0; position: relative; }
+
+.ticket { display: grid; grid-template-columns: 1fr 1fr; filter: drop-shadow(0 14px 28px var(--shade)); }
+.ticket > div { --cut: 11px; padding: 26px 32px 20px; background: var(--panel); }
+.ticket > div:first-child {
+  border-radius: 22px 0 0 22px;
+  -webkit-mask: radial-gradient(circle var(--cut) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--cut) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle var(--cut) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--cut) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+.ticket > div:last-child {
+  position: relative; border-radius: 0 22px 22px 0;
+  -webkit-mask: radial-gradient(circle var(--cut) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--cut) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle var(--cut) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--cut) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+.ticket > div:last-child::before { content: ""; position: absolute; left: -1px; top: 20px; bottom: 20px; border-left: 2px dashed var(--tint); }
+.ticket h2 { font-size: 18px; margin: 0 0 10px; }
+.ticket ul { margin-bottom: 8px; }
+.ticket li { margin-bottom: 5px; }
+
+.page { display: grid; grid-template-columns: 230px minmax(0, 680px); gap: 0 72px; margin-top: 20px; }
+.page nav { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 56px 0 24px; font-size: 15px; line-height: 1.4; }
+.page nav a { display: block; padding: 7px 0; color: var(--soft); text-decoration: none; }
+.page nav a:hover { color: var(--ink); text-decoration: underline; }
+
+dl { margin: 0 0 20px; }
+dl > div { display: grid; grid-template-columns: 150px 1fr; gap: 4px 24px; padding: 14px 0; border-top: 1px solid var(--rule); }
+dl > div:last-child { border-bottom: 1px solid var(--rule); }
+dt { font-weight: 600; }
+dd { margin: 0; text-wrap: pretty; }
+
 .hero { text-align: center; padding: 24px 0 8px; }
-.hero img { width: 180px; height: 180px; }
-footer { color: var(--soft); font-size: 15px; margin-top: 48px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid var(--rule); }
+.hero img { width: 200px; height: 200px; }
+.hero p { max-width: 30em; margin-inline: auto; font-size: 19px; }
+footer { color: var(--soft); font-size: 15px; margin-top: 72px; padding: 22px 0 44px; border-top: 1px solid var(--rule); }
+
+@media (max-width: 860px) {
+  .page { display: block; margin-top: 0; }
+  .page nav { display: none; }
+}
+@media (max-width: 640px) {
+  header { gap: 0 20px; padding-top: 12px; }
+  header .brand { flex-basis: 100%; }
+  h1 { margin-top: 16px; }
+  h2 { margin-top: 44px; font-size: 21px; }
+  .top { display: block; }
+  .top div { padding-bottom: 0; }
+  .top p { font-size: 18px; }
+  .top img { width: 150px; height: 150px; margin: 4px 12px -7px auto; }
+  .ticket { grid-template-columns: 1fr; }
+  .ticket > div { padding: 22px 24px 14px; }
+  .ticket > div:first-child {
+    border-radius: 20px 20px 0 0;
+    -webkit-mask: radial-gradient(circle var(--cut) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--cut) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle var(--cut) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--cut) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+  }
+  .ticket > div:last-child {
+    border-radius: 0 0 20px 20px;
+    -webkit-mask: radial-gradient(circle var(--cut) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--cut) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle var(--cut) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--cut) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+  }
+  .ticket > div:last-child::before { left: 20px; right: 20px; top: 0; bottom: auto; border-left: 0; border-top: 2px dashed var(--tint); }
+  dl > div { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { body { background: none; } header, .page nav, .top img { display: none; } .page { display: block; } .ticket { filter: none; } }

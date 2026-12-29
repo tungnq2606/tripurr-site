@@ -12,72 +12,132 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-<header><a class="brand" href="/"><img src="/assets/icon.png" alt="">Tripurr</a><a href="/en/privacy/">Privacy</a><a href="/support/#english">Support</a><a href="/privacy/" lang="vi">Tiếng Việt</a></header>
-<main>
-<h1>Privacy Policy</h1>
-
-<div class="card">
-<p><strong>In short:</strong> what you enter in Tripurr stays on your iPhone. We have no server, collect no data in the app and cannot see your bills. Your data leaves the device only when you turn on iCloud backup or share something yourself.</p>
+<a class="skip" href="#main">Skip to main content</a>
+<header><a class="brand" href="/"><img src="/assets/icon.png" alt="">Tripurr</a><a href="/en/privacy/" aria-current="page">Privacy</a><a href="/support/#english">Support</a><a href="/privacy/" lang="vi">Tiếng Việt</a></header>
+<main id="main">
+<div class="top">
+<div>
+<h1>Privacy policy</h1>
+<p>What you enter in Tripurr stays on your iPhone. We have no server, collect no data in the app and cannot see your bills.</p>
+</div>
+<img src="/assets/muc-saved.webp" alt="Mực, the Tripurr cat, hugging a ledger" width="210" height="210">
+</div>
+<div class="ticket">
+<div>
+<h2>Stays on your iPhone</h2>
+<ul>
+<li>Trips, bills and receipt photos</li>
+<li>Names and account numbers you save</li>
+<li>Payments read from bank notifications</li>
+</ul>
+</div>
+<div>
+<h2>Leaves only when</h2>
+<ul>
+<li>You turn on backup to your own iCloud</li>
+<li>You send an image, message, PDF or Excel file</li>
+<li>You buy Pro, with payment handled by Apple</li>
+</ul>
+</div>
 </div>
 
-<h2>Data the app stores on your device</h2>
+<div class="page">
+<nav aria-label="Contents">
+<a href="#on-device">Data stored on your device</a>
+<a href="#permissions">Camera, photos, microphone and notifications</a>
+<a href="#banks">Capture from banks and wallets</a>
+<a href="#receipts">Receipts you share with Tripurr</a>
+<a href="#purchases">Buying Tripurr Pro</a>
+<a href="#leaving">When data leaves your device</a>
+<a href="#others">Information about other people</a>
+<a href="#security">Security</a>
+<a href="#retention">Retention and deletion</a>
+<a href="#reports">Crash reports from Apple</a>
+<a href="#contact">Contacting us and visiting this website</a>
+<a href="#children">Children and policy changes</a>
+</nav>
+<article>
+<h2 id="on-device">Data stored on your device</h2>
 <ul>
 <li>The name you give yourself and the names of your travel companions.</li>
 <li>Trips, dates, bills, amounts, categories, notes, budgets and how each bill is split.</li>
 <li>Receipt photos you take or choose.</li>
 <li>Banks and account numbers you save to create VietQR payment codes.</li>
-<li>Settings, and a file that measures how quickly bills are entered. It holds the device model, iOS version, type of network connection and timings. It contains no bill content and is never sent anywhere.</li>
+<li>Payments waiting for your review, if you turn on bank capture or share a receipt with Tripurr.</li>
+<li>Settings, the number of scans and voice entries used this month, and whether you have bought Tripurr Pro.</li>
+<li>A file that measures how quickly bills are entered. It holds the device model, iOS version, type of network connection, how you opened the entry screen, how you entered the bill and timings. It contains no bill content and is never sent anywhere.</li>
 </ul>
 <p>Tripurr uses this data to record bills, calculate shares and show them to you. The app needs no account and has no ads, no analytics and no tracking.</p>
 
-<h2>Photos, camera and notifications</h2>
-<ul>
-<li><strong>Camera</strong> access is used to photograph receipts, only if you allow it.</li>
-<li><strong>Photos</strong> are chosen in the iOS photo picker. The app receives only the photos you choose and cannot see the rest of your library. Location is not kept in saved receipt photos.</li>
-<li><strong>Receipts and QR codes</strong> are read on your iPhone. A QR photo is used only to get the bank and account number. The app does not save that photo.</li>
-<li><strong>Notifications</strong> that remind you to add bills are scheduled by your iPhone, only if you allow them.</li>
-</ul>
+<h2 id="permissions">Camera, photos, microphone and notifications</h2>
+<dl>
+<div><dt>Camera</dt><dd>Used to photograph receipts, only if you allow it.</dd></div>
+<div><dt>Photos</dt><dd>You choose photos in the iOS photo picker. The app receives only the photos you choose and cannot see the rest of your library. Location is not kept in saved receipt photos.</dd></div>
+<div><dt>Receipts and QR codes</dt><dd>Read on your iPhone. A QR photo is used only to get the bank and account number. The app does not save that photo.</dd></div>
+<div><dt>Microphone and speech</dt><dd>The app listens only while the voice entry screen is open. Your iPhone turns speech into text on the device. Audio is not saved and is not sent anywhere. The first time, your iPhone may download the Vietnamese speech model from Apple.</dd></div>
+<div><dt>Notifications</dt><dd>Your iPhone schedules reminders to add bills and to review waiting payments, only if you allow them.</dd></div>
+</dl>
 <p>You can change these permissions in the iPhone Settings app.</p>
 
-<h2>When data leaves your device</h2>
+<h2 id="banks">Capture from banks and wallets</h2>
+<p>This feature is off by default. To use it, you add a shortcut for each bank or wallet in Apple's Shortcuts app. When that bank or wallet sends a notification, your iPhone passes its text to Tripurr on the device.</p>
 <ul>
-<li><strong>iCloud backup.</strong> This is off by default. If you turn it on, a copy of your data, including receipt photos and saved bank accounts, is stored in your own iCloud account. Apple stores it under Apple's policies. We cannot access it.</li>
-<li><strong>Sharing.</strong> Split images, messages and PDF reports go to the apps and people you choose. An image includes a VietQR code only if you turn it on. A PDF report includes the bank details and QR codes of the people being paid, if you saved them, so check it before you send it.</li>
+<li>Tripurr does not sign in to your bank, does not connect to your account and cannot move your money.</li>
+<li>The app keeps only outgoing payments made on the days of your trip. Notifications about incoming money, one-time codes and promotions are skipped and their text is not saved. The app remembers only the latest notification time for each bank and its result.</li>
+<li>Balances and long numbers such as account numbers are hidden before anything is saved.</li>
+<li>Captured payments wait for your review and become bills only when you add them. The app recognises payments automatically and can misread or miss one, so please check each payment before you add it.</li>
+<li>For a new payment, Tripurr sends a notification with the amount and the payee. It may appear on your Lock Screen.</li>
 </ul>
+<p>To stop, turn off the switch on Tripurr's bank capture screen or delete the shortcut.</p>
+
+<h2 id="receipts">Receipts you share with Tripurr</h2>
+<p>When you share a picture of a transfer receipt with Tripurr, it is read on your device and the picture is not saved. The app keeps the bill name, amount, time, recipient name and transfer message for your review. Long numbers in the recipient and message are hidden.</p>
+
+<h2 id="purchases">Buying Tripurr Pro</h2>
+<p>Apple handles the whole payment. We do not receive your name, email address or card details. The app asks the App Store whether the Apple account on your device has bought Pro and remembers the answer on the device.</p>
+<p>Apple sends us sales reports with the number of purchases, dates and countries. They do not identify buyers. See Apple's <a href="https://www.apple.com/legal/privacy/data/en/app-store/">App Store &amp; Privacy</a>.</p>
+
+<h2 id="leaving">When data leaves your device</h2>
+<dl>
+<div><dt>iCloud backup</dt><dd>Off by default. If you turn it on, a copy of your data, including receipt photos and saved bank accounts, is stored in your own iCloud account. Payments waiting for review are not part of it. Apple stores it under Apple's policies. We cannot access it.</dd></div>
+<div><dt>Split images, postcards and messages</dt><dd>Sent to the apps and people you choose. A split image includes a VietQR code and account number only if you choose who receives the money.</dd></div>
+<div><dt>PDF reports</dt><dd>Include companion names, each bill, notes, the budget and how bills are split. If you saved the account of a person being paid, the report also includes their account number and QR code. You can turn that part off before you send it.</dd></div>
+<div><dt>Excel spreadsheets</dt><dd>Include companion names, the budget, amounts, shares and the note of each bill. Check the file before you send it.</dd></div>
+</dl>
 <p>Trip names and amounts may also appear in widgets on the Home Screen and Lock Screen. Reminders show the trip name and the number of bills added that day.</p>
 
-<h2>Information about other people</h2>
+<h2 id="others">Information about other people</h2>
 <p>Names and account numbers of friends that you enter also stay on your device. Please ask them before you save their account number or send it to someone else.</p>
 
-<h2>Security</h2>
-<p>iOS encrypts your bills and photos while an iPhone with a passcode is locked. Tripurr's main data is not part of regular iPhone backups. If iCloud backup is off in the app, losing the device or deleting the app means losing the data.</p>
+<h2 id="security">Security</h2>
+<p>iOS encrypts your bills and photos while an iPhone with a passcode is locked. Payments waiting for review and widget data must be writable while the phone is locked, so they are encrypted from the time the phone starts until you first unlock it.</p>
+<p>Tripurr's main data is not part of regular iPhone backups. If iCloud backup is off in the app, losing the device or deleting the app means losing the data.</p>
 
-<h2>Retention and deletion</h2>
-<ul>
-<li>Data stays on your device until you delete it.</li>
-<li>You can undo deleting a bill for 15 seconds. The bill and its photo are then removed for good, at the latest the next time the app starts.</li>
-<li>A deleted trip stays in the trash for 30 days and is then removed for good when you open the app.</li>
-<li>When the app upgrades its data, it may keep a safety copy on the device for about 30 days.</li>
-<li>To delete Tripurr's data from your device, delete the app.</li>
-<li>The app keeps up to three of the latest complete iCloud backups. Data you just deleted may still be in older ones. Turning backup off or deleting the app does not remove them. To remove them, open Settings on your iPhone, tap your name, choose iCloud, open storage management, choose Tripurr and delete its data.</li>
-</ul>
+<h2 id="retention">Retention and deletion</h2>
+<dl>
+<div><dt>Deleted bills</dt><dd>You can undo for 15 seconds. The bill and its photo are then removed for good, at the latest the next time the app starts.</dd></div>
+<div><dt>Deleted trips</dt><dd>Stay in the trash for 30 days and are then removed for good when you open the app.</dd></div>
+<div><dt>Payments waiting for review</dt><dd>Leave the list when you add or dismiss them. Once a trip is over, payments you never reviewed are removed after 30 days, when you open the app.</dd></div>
+<div><dt>Safety copy</dt><dd>When the app upgrades its data, it may keep a copy on the device for about 30 days.</dd></div>
+<div><dt>Everything on the device</dt><dd>Stays until you delete it. To delete all of it, delete the app.</dd></div>
+<div><dt>iCloud backups</dt><dd>The app keeps up to three of the latest complete backups, so data you just deleted may still be in older ones. Turning backup off or deleting the app does not remove them. To remove them, open Settings on your iPhone, tap your name, choose iCloud, open storage management, choose Tripurr and delete its data.</dd></div>
+</dl>
 <p>Because we do not hold your data, we cannot view, restore or delete it for you.</p>
 
-<h2>TestFlight beta versions</h2>
-<p>If you test Tripurr through TestFlight, Apple may send us crash logs, beta usage information, feedback you submit, and your name and email address if you were invited by email. We use this only to fix and improve Tripurr. See Apple's <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">TestFlight &amp; Privacy</a>.</p>
+<h2 id="reports">Crash reports from Apple</h2>
+<p>If you allow sharing analytics with app developers in the iPhone Settings app, Apple may send us crash logs and aggregated usage figures that do not identify you.</p>
+<p>If you test Tripurr through TestFlight, Apple may send us crash logs, beta usage information, feedback you submit, and your name and email address if you were invited by email. See Apple's <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">TestFlight &amp; Privacy</a>.</p>
+<p>We use this information only to fix and improve Tripurr.</p>
 
-<h2>Contacting us and visiting this website</h2>
-<p>If you email us, we receive your address and message and use them only to reply. You can ask us to delete your messages at any time. Please do not send images that show real account numbers.</p>
+<h2 id="contact">Contacting us and visiting this website</h2>
+<p>Send privacy questions to <a href="mailto:support@tripurr.top">support@tripurr.top</a>. We receive your address and message and use them only to reply. Messages pass through the forwarding service and mailbox we use, so those email providers also process them under their own policies. You can ask us to delete your messages from our mailbox at any time. Please do not send images that show real account numbers.</p>
 <p>tripurr.top uses no cookies and no analytics. It is hosted on GitHub Pages, and GitHub logs visitors' IP addresses for security purposes under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
 
-<h2>Children</h2>
+<h2 id="children">Children and policy changes</h2>
 <p>Tripurr is not directed at children and collects no data from children in the app.</p>
-
-<h2>Changes</h2>
 <p>If the way Tripurr handles data changes, we will update this page.</p>
-
-<h2>Contact</h2>
-<p>Send privacy questions to <a href="mailto:support@tripurr.top">support@tripurr.top</a>.</p>
+</article>
+</div>
 </main>
 <footer>Tripurr · <a href="mailto:support@tripurr.top">support@tripurr.top</a></footer>
 </body>
